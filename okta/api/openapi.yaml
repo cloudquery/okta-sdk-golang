@@ -44862,6 +44862,21 @@ paths:
         schema:
           type: string
         style: form
+      - description: "<x-lifecycle-container><x-lifecycle class=\"ea\"></x-lifecycle></x-lifecycle-container>A\
+          \ parameter to include metadata in the `_embedded` property. Supported value:\
+          \ `classification`."
+        explode: true
+        in: query
+        name: expand
+        required: false
+        schema:
+          example: classification
+          type: string
+        style: form
+        x-okta-lifecycle:
+          lifecycle: EA
+          isGenerallyAvailable: false
+          SKUs: []
       responses:
         "200":
           content:

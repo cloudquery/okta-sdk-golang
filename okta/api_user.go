@@ -1154,6 +1154,7 @@ type ApiListUsersRequest struct {
 	sortBy      *string
 	sortOrder   *string
 	fields      *string
+	expand      *string
 	retryCount  int32
 }
 
@@ -1208,6 +1209,12 @@ func (r ApiListUsersRequest) SortOrder(sortOrder string) ApiListUsersRequest {
 // Specifies a select set of user properties to query. Any other properties will be filtered out of the returned users. This is often called field projections in APIs, which can reduce payload size, improve performance, and limit unneccessary data exposure.  Requested fields should be comma-separated. Comma-separate the fields and place sub-fields in the profile object inside a &#x60;profile:()&#x60; directive, for example &#x60;profile:(firstName, city)&#x60;. The &#x60;id&#x60; field is always included, regardless of whether it&#39;s specified in the &#x60;fields&#x60; parameter.
 func (r ApiListUsersRequest) Fields(fields string) ApiListUsersRequest {
 	r.fields = &fields
+	return r
+}
+
+// Expand includes additional metadata in the _embedded property.
+func (r ApiListUsersRequest) Expand(expand string) ApiListUsersRequest {
+	r.expand = &expand
 	return r
 }
 
@@ -1287,6 +1294,9 @@ func (a *UserAPIService) ListUsersExecute(r ApiListUsersRequest) ([]User, *APIRe
 	}
 	if r.sortOrder != nil {
 		localVarQueryParams.Add("sortOrder", parameterToString(*r.sortOrder, ""))
+	}
+	if r.expand != nil {
+		localVarQueryParams.Add("expand", parameterToString(*r.expand, ""))
 	}
 	if r.fields != nil {
 		localVarQueryParams.Add("fields", parameterToString(*r.fields, ""))

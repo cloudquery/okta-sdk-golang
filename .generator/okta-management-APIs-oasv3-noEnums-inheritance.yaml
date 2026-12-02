@@ -25299,6 +25299,17 @@ paths:
               value: id,status,profile:(firstName,lastName,city)
               summary: Request a subset of user fields
               description: 'Returned users should only show the following properties: id, status, profile.firstName, profile.lastName, profile.city'
+        - name: expand
+          in: query
+          description: '<x-lifecycle-container><x-lifecycle class="ea"></x-lifecycle></x-lifecycle-container>A parameter to include metadata in the `_embedded` property. Supported value: `classification`.'
+          required: false
+          schema:
+            type: string
+            example: classification
+          x-okta-lifecycle:
+            lifecycle: EA
+            isGenerallyAvailable: false
+            SKUs: []
       responses:
         '200':
           description: Success
