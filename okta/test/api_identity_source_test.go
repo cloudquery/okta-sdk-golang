@@ -27,7 +27,7 @@ import (
 	"context"
 	"testing"
 
-	openapiclient "github.com/okta/okta-sdk-golang/v8/okta"
+	openapiclient "github.com/okta/okta-sdk-golang/v9/okta"
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
 )
@@ -306,6 +306,34 @@ func Test_okta_IdentitySourceAPIService(t *testing.T) {
 		var sessionId string
 
 		httpRes, err := apiClient.IdentitySourceAPI.UploadIdentitySourceDataForUpsert(context.Background(), identitySourceId, sessionId).Execute()
+
+		require.Nil(t, err)
+		assert.Equal(t, 200, httpRes.StatusCode)
+
+	})
+
+	t.Run("Test IdentitySourceAPIService UploadIdentitySourceDevicesForDelete", func(t *testing.T) {
+
+		t.Skip("skip test") // remove to run test
+
+		var identitySourceId string
+		var sessionId string
+
+		httpRes, err := apiClient.IdentitySourceAPI.UploadIdentitySourceDevicesForDelete(context.Background(), identitySourceId, sessionId).Execute()
+
+		require.Nil(t, err)
+		assert.Equal(t, 200, httpRes.StatusCode)
+
+	})
+
+	t.Run("Test IdentitySourceAPIService UploadIdentitySourceDevicesForUpsert", func(t *testing.T) {
+
+		t.Skip("skip test") // remove to run test
+
+		var identitySourceId string
+		var sessionId string
+
+		httpRes, err := apiClient.IdentitySourceAPI.UploadIdentitySourceDevicesForUpsert(context.Background(), identitySourceId, sessionId).Execute()
 
 		require.Nil(t, err)
 		assert.Equal(t, 200, httpRes.StatusCode)
