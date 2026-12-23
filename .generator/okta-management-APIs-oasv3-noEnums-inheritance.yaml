@@ -74103,11 +74103,6 @@ components:
           $ref: '#/components/schemas/IDVParEndpoint'
         token:
           $ref: '#/components/schemas/IDVTokenEndpoint'
-      required:
-        - par
-        - authorization
-        - token
-        - jwks
     IDVParEndpoint:
       description: IDV [PAR](https://datatracker.ietf.org/doc/html/rfc9126) endpoint
       type: object
